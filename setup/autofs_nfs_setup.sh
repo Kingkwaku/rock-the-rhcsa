@@ -15,5 +15,10 @@ echo "This is a test NFS share" | sudo tee /srv/nfs/testfile.txt >/dev/null
 echo "/srv/nfs *(rw,sync,no_root_squash)" | sudo tee /etc/exports >/dev/null
 sudo exportfs -r
 
+# Add hosts entry so nfs-server.example.com resolves to localhost
+if ! grep -q "nfs-server.example.com" /etc/hosts; then
+    echo "127.0.0.1 nfs-server.example.com" | sudo tee -a /etc/hosts >/dev/null
+fi
+
 echo "Setup is complete. Begin your task!"
 
